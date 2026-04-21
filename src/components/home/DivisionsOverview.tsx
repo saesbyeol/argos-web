@@ -1,0 +1,171 @@
+"use client";
+
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import type { DivisionSummary } from "@/content/types";
+import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { useState } from "react";
+
+interface DivisionsOverviewProps {
+  eyebrow: string;
+  headline: string;
+  intro: string;
+  items: DivisionSummary[];
+}
+
+/**
+ * NOT a four-card grid. An editorial row per division:
+ * - Large serif name on the left
+ * - Dense description + meta in the middle
+ * - On desktop hover, a placeholder image preview docks into the right,
+ *   and the active row lifts + the others dim. Mobile gets the image
+ *   inline beneath the row on tap (ariadisclosure).
+ *
+ * The signature interaction of the homepage.
+ */
+export function DivisionsOverview({ eyebrow, headline, intro, items }: DivisionsOverviewProps) {
+  const [activeKey, setActiveKey] = useState<string | null>(items[0]?.key ?? null);
+  const active = items.find((i) => i.key === activeKey) ?? items[0];
+
+  return (
+    <section id="divizije" className="relative py-24 md:py-32 bg-[color:var(--bg-base)]">
+      <div className="container-editorial mb-14 md:mb-20">
+        <div className="flex flex-col gap-4">
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <div className="grid gap-6 md:grid-cols-12 md:items-end">
+            <h2
+              className="md:col-span-7 max-w-[22ch] font-[var(--font-display)] text-balance leading-[1.08]"
+              style={{ fontSize: "var(--fs-h2)" }}
+            >
+              {headline}
+            </h2>
+            <p className="md:col-span-5 max-w-[46ch] text-[0.95rem] leading-[1.7] text-[color:var(--ink-secondary)]">
+              {intro}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="container-editorial grid gap-10 lg:grid-cols-12 lg:gap-14">
+        <ul
+          className="lg:col-span-8 divide-y divide-[color:var(--border-subtle)] border-y border-[color:var(--border-subtle)]"
+          onMouseLeave={() => setActiveKey(items[0]?.key ?? null)}
+        >
+          {items.map((d, i) => (
+            <li key={d.key}>
+              <Link
+                href={`/sr/${d.slug}`}
+                onMouseEnter={() => setActiveKey(d.key)}
+                onFocus={() => setActiveKey(d.key)}
+                className={cn(
+                  "group grid grid-cols-[3rem_1fr_auto] items-start gap-6 py-7 md:py-9",
+                  "transition-[padding,background,color] duration-[var(--dur-med)] ease-[var(--ease-out)]",
+                  activeKey && activeKey !== d.key ? "opacity-55" : "opacity-100",
+                  "hover:pl-3",
+                )}
+              >
+                <span className="font-[var(--font-mono)] text-[0.7rem] leading-[2.2] uppercase tracking-[0.16em] text-[color:var(--ink-muted)]">
+                  0{i + 1}
+                </span>
+
+                <div className="flex flex-col gap-3">
+                  <div className="flex flex-wrap items-baseline gap-3">
+                    <h3
+                      className="font-[var(--font-display)] text-[2rem] md:text-[2.6rem] leading-[1.02] tracking-[-0.02em]"
+                    >
+                      {d.name}
+                    </h3>
+                    {d.status === "standby" && (
+                      <span className="inline-flex items-center gap-2 rounded-full border border-[color:var(--accent-primary)]/40 px-2.5 py-[3px] font-[var(--font-mono)] text-[0.62rem] uppercase tracking-[0.16em] text-[color:var(--accent-primary)]">
+                        <span className="h-[6px] w-[6px] rounded-full bg-[color:var(--accent-primary)]" aria-hidden="true" />
+                        Na čekanju
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-[var(--font-display)] italic text-[1.05rem] text-[color:var(--ink-secondary)] leading-[1.35]">
+                    {d.tagline}
+                  </p>
+                  <p className="max-w-[58ch] text-[0.95rem] leading-[1.65] text-[color:var(--ink-secondary)]">
+                    {d.description}
+                  </p>
+
+                  {/* Mobile: inline placeholder image (desktop handles it in the right column) */}
+                  <div
+                    aria-hidden={activeKey !== d.key}
+                    className={cn(
+                      "lg:hidden mt-4 overflow-hidden rounded-sm border border-[color:var(--border-subtle)] bg-[color:var(--bg-elevated)]",
+                      "transition-all duration-[var(--dur-med)]",
+                    )}
+                  >
+                    <DivisionPreview division={d} />
+                  </div>
+                </div>
+
+                <span
+                  aria-hidden="true"
+                  className="hidden md:inline-flex mt-2 items-center gap-2 text-[0.82rem] font-[var(--font-mono)] uppercase tracking-[0.14em] text-[color:var(--ink-muted)] group-hover:text-[color:var(--accent-primary)]"
+                >
+                  Otkrij
+                  <svg width="12" height="10" viewBox="0 0 12 10" className="transition-transform duration-[var(--dur-med)] group-hover:translate-x-1">
+                    <path d="M0 5h9M6 1l3 4-3 4" fill="none" stroke="currentColor" strokeWidth="1.25" />
+                  </svg>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {/* Desktop-only image pane, tied to the hovered row */}
+        <aside className="hidden lg:block lg:col-span-4 relative">
+          <div className="sticky top-28">
+            <div className="aspect-[4/5] overflow-hidden rounded-sm border border-[color:var(--border-subtle)] bg-[color:var(--bg-elevated)]">
+              {active && <DivisionPreview division={active} tall />}
+            </div>
+            <p className="mt-4 font-[var(--font-mono)] text-[0.7rem] uppercase tracking-[0.16em] text-[color:var(--ink-muted)]">
+              {active ? active.imagePlaceholder.caption : ""}
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+function DivisionPreview({
+  division,
+  tall,
+}: {
+  division: DivisionSummary;
+  tall?: boolean;
+}) {
+  const warm = division.imagePlaceholder.tone === "warm";
+  return (
+    <div
+      className={cn(
+        "relative w-full grain-overlay",
+        tall ? "h-full" : "aspect-[16/10]",
+      )}
+      style={{
+        background: warm
+          ? "linear-gradient(135deg, #e9dcc0 0%, #c9a961 100%)"
+          : "linear-gradient(135deg, #1f2a36 0%, #0f1922 100%)",
+      }}
+      aria-label={`Placeholder: ${division.imagePlaceholder.caption}`}
+    >
+      {/* TODO(photo): replace with real photography (warehouse / fleet / wine bar / industrial zone) */}
+      <div className={cn("absolute inset-0 flex flex-col justify-between p-6", warm ? "text-[color:var(--ink-primary)]" : "text-[color:var(--ink-on-inverse)]")}>
+        <p className="font-[var(--font-mono)] text-[0.68rem] uppercase tracking-[0.2em] opacity-75">
+          TODO · fotografija
+        </p>
+        <div>
+          <p className="font-[var(--font-display)] text-[1.45rem] leading-[1.1]">
+            {division.imagePlaceholder.caption}
+          </p>
+          <p className="mt-1 font-[var(--font-mono)] text-[0.7rem] uppercase tracking-[0.18em] opacity-70">
+            {division.name}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
