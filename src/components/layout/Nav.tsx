@@ -46,10 +46,6 @@ export function Nav() {
   }, []);
 
   useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     if (typeof document === "undefined") return;
     document.documentElement.style.overflow = menuOpen ? "hidden" : "";
     return () => {
