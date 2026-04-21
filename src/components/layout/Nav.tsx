@@ -1,0 +1,272 @@
+"use client";
+
+import { cn } from "@/lib/utils";
+import { shared } from "@/content/sr/shared";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Logo } from "./Logo";
+
+/**
+ * Sticky translucent navigation bar.
+ *
+ * - Two visual states: at-top (transparent, ghost borders) and scrolled
+ *   (solid cream with bottom hairline + backdrop blur fallback).
+ * - Mobile opens a full-screen overlay menu with a staggered list.
+ * - Bottom edge is a hairline scroll-progress indicator driven by rAF.
+ * - Language toggle is text-only (SR / EN), currently non-functional —
+ *   the SR side is active, EN is disabled with a title attribute for
+ *   session 3.
+ */
+export function Nav() {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setScrolled(y > 16);
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        setProgress(h > 0 ? Math.min(1, Math.max(0, y / h)) : 0);
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.documentElement.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  return (
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-[var(--dur-med)] ease-[var(--ease-out)]",
+        scrolled
+          ? "bg-[color:var(--bg-base)]/92 backdrop-blur-md"
+          : "bg-[color:var(--bg-base)]/40 backdrop-blur-sm",
+      )}
+    >
+      <div
+        className={cn(
+          "container-editorial flex h-16 items-center justify-between gap-6 md:h-[72px]",
+          scrolled ? "border-b border-[color:var(--border-subtle)]" : "border-b border-transparent",
+        )}
+      >
+        <Logo />
+
+        <nav
+          aria-label="Glavna navigacija"
+          className="hidden lg:flex items-center gap-7"
+        >
+          {shared.nav.primary.map((link) => {
+            const active = pathname?.startsWith(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "relative text-[0.82rem] uppercase tracking-[0.12em] font-[var(--font-sans)] font-medium",
+                  "py-2 transition-colors duration-[var(--dur-fast)]",
+                  active
+                    ? "text-[color:var(--accent-primary)]"
+                    : "text-[color:var(--ink-primary)] hover:text-[color:var(--accent-primary)]",
+                )}
+              >
+                {link.label}
+                {active && (
+                  <span className="absolute inset-x-0 -bottom-[1px] h-[2px] bg-[color:var(--accent-primary)]" />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-4">
+          <div
+            className="hidden sm:flex items-center gap-2 text-[0.72rem] font-[var(--font-mono)] uppercase tracking-[0.16em]"
+            role="group"
+            aria-label="Jezik"
+          >
+            <span className="text-[color:var(--ink-primary)]" aria-current="true">
+              {shared.nav.localeToggle.sr}
+            </span>
+            <span className="text-[color:var(--ink-muted)]">/</span>
+            <button
+              type="button"
+              disabled
+              title="Engleska verzija u pripremi"
+              className="text-[color:var(--ink-muted)] hover:text-[color:var(--ink-secondary)] disabled:cursor-not-allowed"
+            >
+              {shared.nav.localeToggle.en}
+            </button>
+          </div>
+
+          <button
+            type="button"
+            className={cn(
+              "lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-sm",
+              "text-[color:var(--ink-primary)] hover:bg-[color:var(--ink-primary)]/5",
+            )}
+            aria-label={menuOpen ? "Zatvori meni" : "Otvori meni"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="sr-only">Meni</span>
+            <BurgerIcon open={menuOpen} />
+          </button>
+        </div>
+      </div>
+
+      {/* Scroll progress rail */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "h-[2px] w-full origin-left bg-[color:var(--accent-primary)] transition-opacity duration-[var(--dur-med)]",
+          scrolled ? "opacity-100" : "opacity-0",
+        )}
+        style={{ transform: `scaleX(${progress})` }}
+      />
+
+      {/* Mobile overlay */}
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} pathname={pathname ?? ""} />
+    </header>
+  );
+}
+
+function BurgerIcon({ open }: { open: boolean }) {
+  return (
+    <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true">
+      <line
+        x1="0"
+        x2="22"
+        y1={open ? 7 : 1}
+        y2={open ? 7 : 1}
+        stroke="currentColor"
+        strokeWidth="1.4"
+        style={{
+          transformOrigin: "11px 7px",
+          transform: open ? "rotate(45deg)" : "none",
+          transition: "transform var(--dur-med) var(--ease-out)",
+        }}
+      />
+      <line
+        x1="0"
+        x2="22"
+        y1="7"
+        y2="7"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        style={{
+          opacity: open ? 0 : 1,
+          transition: "opacity var(--dur-fast) var(--ease-out)",
+        }}
+      />
+      <line
+        x1="0"
+        x2="22"
+        y1={open ? 7 : 13}
+        y2={open ? 7 : 13}
+        stroke="currentColor"
+        strokeWidth="1.4"
+        style={{
+          transformOrigin: "11px 7px",
+          transform: open ? "rotate(-45deg)" : "none",
+          transition: "transform var(--dur-med) var(--ease-out)",
+        }}
+      />
+    </svg>
+  );
+}
+
+function MobileMenu({
+  open,
+  onClose,
+  pathname,
+}: {
+  open: boolean;
+  onClose: () => void;
+  pathname: string;
+}) {
+  return (
+    <div
+      id="mobile-menu"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Navigacija"
+      className={cn(
+        "lg:hidden fixed inset-0 top-0 z-40 bg-[color:var(--bg-base)]",
+        "transition-opacity duration-[var(--dur-med)] ease-[var(--ease-out)]",
+        open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none",
+      )}
+    >
+      <div className="h-16 md:h-[72px]" />
+      <nav
+        className="container-editorial flex flex-col gap-1 pt-6 pb-10"
+        aria-label="Glavna navigacija"
+      >
+        {shared.nav.primary.map((link, i) => {
+          const active = pathname?.startsWith(link.href);
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={onClose}
+              className={cn(
+                "group flex items-baseline justify-between border-b border-[color:var(--border-subtle)] py-5",
+                "font-[var(--font-display)] text-[2rem] leading-[1.1]",
+                active ? "text-[color:var(--accent-primary)]" : "text-[color:var(--ink-primary)]",
+                "transition-[opacity,transform] duration-[var(--dur-med)]",
+                open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2",
+              )}
+              style={{ transitionDelay: open ? `${60 + i * 40}ms` : "0ms" }}
+            >
+              <span>{link.label}</span>
+              <span className="font-[var(--font-mono)] text-[0.7rem] tracking-[0.16em] text-[color:var(--ink-muted)] group-hover:text-[color:var(--accent-primary)]">
+                0{i + 1}
+              </span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="container-editorial pb-10 text-[0.82rem] text-[color:var(--ink-secondary)]">
+        <p className="mb-1 font-[var(--font-mono)] text-[0.7rem] uppercase tracking-[0.14em] text-[color:var(--ink-muted)]">
+          Kontakt
+        </p>
+        <a className="block py-1 hover:text-[color:var(--accent-primary)]" href={`mailto:${shared.company.contacts.emailGeneral}`}>
+          {shared.company.contacts.emailGeneral}
+        </a>
+        {shared.company.contacts.phones.map((p) => (
+          <a
+            key={p}
+            className="block py-1 hover:text-[color:var(--accent-primary)]"
+            href={`tel:${p.replace(/\s+/g, "")}`}
+          >
+            {p}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
