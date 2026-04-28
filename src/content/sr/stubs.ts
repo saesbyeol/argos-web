@@ -1,4 +1,4 @@
-import type { HeroContent } from "../types";
+import type { StubPageContent } from "../types";
 
 /**
  * Stub page heroes for divisions / contact pages that land in session 2.
@@ -6,16 +6,7 @@ import type { HeroContent } from "../types";
  * nav links all resolve to real content and the layout stays consistent.
  */
 
-export interface StubPage {
-  meta: { title: string; description: string };
-  hero: HeroContent;
-  placeholder: {
-    heading: string;
-    body: string;
-  };
-}
-
-export const mpvpStub: StubPage = {
+export const mpvpStub: StubPageContent = {
   meta: {
     title: "Maloprodaja & Veleprodaja",
     description:
@@ -35,9 +26,10 @@ export const mpvpStub: StubPage = {
     body:
       "Ova stranica je u pripremi. Do objave detaljne prezentacije MP/VP divizije, sve konkretne upite možete poslati preko kontakt forme — odgovaramo u roku od jednog radnog dana.",
   },
+  footerNote: "— stranica će biti proširena u sledećoj sesiji —",
 };
 
-export const horecaStub: StubPage = {
+export const horecaStub: StubPageContent = {
   meta: {
     title: "HoReCa Master",
     description:
@@ -57,9 +49,10 @@ export const horecaStub: StubPage = {
     body:
       "Ova stranica je u pripremi. Detaljna prezentacija HoReCa divizije i Ruta Concept Wine Bara biće objavljena naredne sedmice.",
   },
+  footerNote: "— stranica će biti proširena u sledećoj sesiji —",
 };
 
-export const impexStub: StubPage = {
+export const impexStub: StubPageContent = {
   meta: {
     title: "ImpEx",
     description:
@@ -79,9 +72,10 @@ export const impexStub: StubPage = {
     body:
       "Vrh uprave grupe privremeno je pauzirao aktivnosti ImpEx divizije u iščekivanju pravih prilika. Kontinuirano tražimo zanimljive proizvode za srpsko tržište i spremni smo na razgovor u oba pravca — uvoz i izvoz. Pošaljite konkretan predlog i javićemo vam se.",
   },
+  footerNote: "— stranica će biti proširena u sledećoj sesiji —",
 };
 
-export const kontaktStub: StubPage = {
+export const kontaktStub: StubPageContent = {
   meta: {
     title: "Kontakt",
     description:
@@ -102,4 +96,5 @@ export const kontaktStub: StubPage = {
     body:
       "Puna kontakt stranica — sa formom, mapom, timskim kontaktima i registracionim podacima — biće objavljena u narednoj iteraciji. Do tada, sve upite prihvatamo preko e-maila i telefona.",
   },
+  footerNote: "— stranica će biti proširena u sledećoj sesiji —",
 };

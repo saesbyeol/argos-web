@@ -44,12 +44,22 @@ export interface ImageRef {
    Home page
    ======================================================================== */
 
+export interface HeroAsideItem {
+  label: string;
+  value: string;
+}
+
 export interface HeroContent {
   eyebrow: string;
   headline: string;
   /** Short supporting paragraph under the display headline. */
   subhead: string;
   ctas: [Cta, Cta] | [Cta];
+  /** Optional right-rail metadata block shown beside the headline. */
+  aside?: {
+    ariaLabel: string;
+    items: HeroAsideItem[];
+  };
 }
 
 export interface TrustBarItem {
@@ -96,6 +106,8 @@ export interface DivisionSummary {
   description: string;
   /** Status flag — used for e.g. "Na čekanju" labels on ImpEx. */
   status?: "active" | "standby";
+  /** Real photograph for the preview. When present, replaces the placeholder. */
+  image?: ImageRef;
   /** Image shown on hover in the divisions overview. Placeholder allowed. */
   imagePlaceholder: { caption: string; tone: "warm" | "cool" };
 }
@@ -109,6 +121,8 @@ export interface OriginStoryContent {
   body: RichText[];
   /** Greek Embassy Trade Section callout. */
   membership: string;
+  /** Eyebrow label above the membership callout. */
+  membershipLabel: string;
 }
 
 export interface InvestmentPriority {
@@ -144,14 +158,26 @@ export interface HomeContent {
   stats: {
     eyebrow: string;
     headline: string;
+    /** Italicised footnote shown beside the section headline. */
+    footnote: string;
+    /** Prefix shown when a stat is provisional, e.g. "U potvrdi · " / "Pending · ". */
+    provisionalPrefix: string;
     items: Stat[];
   };
   divisions: {
     eyebrow: string;
     headline: string;
     intro: string;
+    /** Pill label rendered next to standby divisions. */
+    standbyLabel: string;
+    /** Hover affordance ("Otkrij" / "Discover") next to each row on desktop. */
+    discoverLabel: string;
+    /** Mono caption used for the placeholder photo overlay. */
+    photoTodoLabel: string;
     items: DivisionSummary[];
   };
+  /** Tagline rendered to the right of the brand-marquee label. */
+  brandsSubline: string;
   originStory: OriginStoryContent;
   investment: InvestmentAppetiteContent;
   contactCta: ContactCtaContent;
@@ -203,6 +229,14 @@ export interface IndustrialZoneContent {
   ibarskaFrontageMeters: number;
   infrastructure: string[];
   ctas: Cta[];
+  /** Label rendered below the plot list ("Ukupno / na potvrdu" / "Total / pending"). */
+  totalLabel: string;
+  /** Aria-label of the placeholder map block. */
+  mapAriaLabel: string;
+  /** Mono badge inside the map placeholder ("TODO · mapa"). */
+  mapTodoLabel: string;
+  /** Annotation drawn on the map for the Ibarska frontage. */
+  frontageAnnotation: string;
 }
 
 export interface PlannedDevelopment {
@@ -239,6 +273,8 @@ export interface RealEstateContent {
     headline: string;
     intro: RichText;
     entries: TenantPortfolioEntry[];
+    /** Display labels for property-type meta cells. */
+    typeLabels: Record<PropertyType, string>;
   };
   industrial: IndustrialZoneContent;
   planned: {
@@ -251,6 +287,28 @@ export interface RealEstateContent {
     headline: string;
     intro: string;
     items: Listing[];
+    /** Aria-label of the filter toolbar. */
+    filterToolbarAriaLabel: string;
+    /** Mono label for the property-type filter group. */
+    filterTypeLabel: string;
+    /** Mono label for the status filter group. */
+    filterStatusLabel: string;
+    /** Label used for the "all" filter pill. */
+    filterAllLabel: string;
+    /** Template for the count line, e.g. "{shown} od {total} jedinica". Use {shown} and {total} placeholders. */
+    countTemplate: string;
+    /** Empty-state copy when the current filters yield no results. Sentence fragment, period appended in component. */
+    emptyText: string;
+    /** Inline reset action shown after `emptyText`. */
+    emptyResetLabel: string;
+    /** Per-card "send inquiry" CTA. */
+    unitCtaLabel: string;
+    /** Mono badge inside the placeholder photo. */
+    photoTodoLabel: string;
+    /** Display labels for property-type meta cells. */
+    typeLabels: Record<PropertyType, string>;
+    /** Display labels for listing status pills. */
+    statusLabels: Record<ListingStatus, string>;
   };
   investmentInterest: {
     eyebrow: string;
@@ -259,6 +317,21 @@ export interface RealEstateContent {
     bullets: string[];
     cta: Cta;
   };
+}
+
+/* ========================================================================
+   Stub pages (placeholder division / contact pages)
+   ======================================================================== */
+
+export interface StubPageContent {
+  meta: { title: string; description: string };
+  hero: HeroContent;
+  placeholder: {
+    heading: string;
+    body: string;
+  };
+  /** Mono footnote rendered under the placeholder body. */
+  footerNote: string;
 }
 
 /* ========================================================================
@@ -312,5 +385,21 @@ export interface SharedContent {
     sections: FooterSection[];
     /** Copyright line template; use ${year} for interpolation. */
     copyright: string;
+  };
+  /** Misc UI strings that don't sit under any single content section. */
+  ui: {
+    nav: {
+      primaryAriaLabel: string;
+      languageGroupAriaLabel: string;
+      burgerOpenLabel: string;
+      burgerCloseLabel: string;
+      menuSrLabel: string;
+      mobileMenuAriaLabel: string;
+      mobileNavAriaLabel: string;
+      mobileContactLabel: string;
+    };
+    trustBar: {
+      ariaLabel: string;
+    };
   };
 }

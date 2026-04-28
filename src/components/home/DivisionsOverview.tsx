@@ -3,6 +3,7 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { DivisionSummary } from "@/content/types";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -138,6 +139,28 @@ function DivisionPreview({
   division: DivisionSummary;
   tall?: boolean;
 }) {
+  // When the client supplies a real image, render it. Otherwise fall back to
+  // the gradient placeholder with a TODO(photo) marker so the gap is obvious.
+  if (division.image) {
+    return (
+      <div
+        className={cn(
+          "relative w-full bg-[color:var(--bg-elevated)]",
+          tall ? "h-full" : "aspect-[4/5] sm:aspect-[16/10]",
+        )}
+      >
+        <Image
+          src={division.image.src}
+          alt={division.image.alt}
+          fill
+          sizes="(max-width: 1024px) 100vw, 360px"
+          className="object-cover"
+          style={{ objectPosition: "center top" }}
+        />
+      </div>
+    );
+  }
+
   const warm = division.imagePlaceholder.tone === "warm";
   return (
     <div

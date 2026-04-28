@@ -80,4 +80,20 @@ export const shared: SharedContent = {
     ],
     copyright: "© ${year} Argos Emporio Group. Sva prava zadržana.",
   },
+
+  ui: {
+    nav: {
+      primaryAriaLabel: "Glavna navigacija",
+      languageGroupAriaLabel: "Jezik",
+      burgerOpenLabel: "Otvori meni",
+      burgerCloseLabel: "Zatvori meni",
+      menuSrLabel: "Meni",
+      mobileMenuAriaLabel: "Navigacija",
+      mobileNavAriaLabel: "Glavna navigacija",
+      mobileContactLabel: "Kontakt",
+    },
+    trustBar: {
+      ariaLabel: "Institucionalne potvrde",
+    },
+  },
 };

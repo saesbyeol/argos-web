@@ -44,6 +44,20 @@ export const home: HomeContent = {
         variant: "secondary",
       },
     ],
+    aside: {
+      ariaLabel: "Kontekst",
+      items: [
+        { label: "Sedište", value: "Lazarevac, 25 km od Beograda" },
+        {
+          label: "Poreklo imena",
+          value: "Argos Orestiko, Kastorijska oblast, severna Grčka.",
+        },
+        {
+          label: "Pravac",
+          value: "Maloprodaja i veleprodaja, HoReCa, nekretnine, uvoz.",
+        },
+      ],
+    },
   },
 
   trustBar: {
@@ -55,6 +69,8 @@ export const home: HomeContent = {
   },
 
   brandsLabel: "Ekskluzivna distributerska saradnja",
+  brandsSubline:
+    "Preko 25 godina neprekidne saradnje sa vodećim brendovima pića, FMCG i kozmetike.",
   brands: [
     brand("coca-cola", "Coca-Cola HBC", "argos-brendovi-coca-cola.jpg", [320, 160], 25),
     brand("heineken", "Heineken", "argos-brendovi-heineken.jpg", [320, 160]),
@@ -75,6 +91,9 @@ export const home: HomeContent = {
   stats: {
     eyebrow: "Rezime",
     headline: "Obim i kontinuitet, u brojkama.",
+    footnote:
+      "Figure bez poenti. Neke su zaokružene, neke na potvrdu klijenta; sve odražavaju tekući obim grupe.",
+    provisionalPrefix: "U potvrdi · ",
     items: [
       {
         value: 33,
@@ -108,6 +127,9 @@ export const home: HomeContent = {
     headline: "Četiri aktivna pravca plus uvoz na čekanju.",
     intro:
       "Grupa posluje kroz divizije koje dele zajedničku logistiku, finansijsku disciplinu i 33-godišnju reputaciju — a razlikuju se po tržištu na kojem svaka nastupa.",
+    standbyLabel: "Na čekanju",
+    discoverLabel: "Otkrij",
+    photoTodoLabel: "TODO · fotografija",
     items: [
       {
         key: "mpvp",
@@ -131,9 +153,14 @@ export const home: HomeContent = {
         description:
           "Kompletna ponuda za hotele, restorane i kafiće — pića, sveže voće i povrće, hemija, papirna galanterija, gastro oprema i led u svim formatima. U sklopu grupe posluje Ruta Concept Wine Bar.",
         status: "active",
+        image: {
+          src: "/horeca-delivery.png",
+          alt: "Argos HoReCa kurir u uniformi sa paketom u ugostiteljskom objektu",
+          width: 1122,
+          height: 1402,
+        },
         imagePlaceholder: {
-          // TODO(photo): enterijer Ruta Concept Wine Bara ili proizvodnja leda.
-          caption: "Ruta Concept Wine Bar, Beograd",
+          caption: "HoReCa dostava u objekat klijenta",
           tone: "warm",
         },
       },
@@ -180,6 +207,7 @@ export const home: HomeContent = {
     ],
     membership:
       "Argos je član Ekonomsko-trgovinske sekcije Ambasade Grčke u Beogradu, tela koje podstiče grčko-srpsku investicionu, trgovinsku i poslovnu saradnju.",
+    membershipLabel: "Članstvo",
   },
 
   investment: {

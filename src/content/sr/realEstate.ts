@@ -24,6 +24,14 @@ export const realEstate: RealEstateContent = {
         variant: "secondary",
       },
     ],
+    aside: {
+      ariaLabel: "Pregled",
+      items: [
+        { label: "Dugoročni zakupci", value: "6+" },
+        { label: "Parcele u zoni", value: "~24.000 m²" },
+        { label: "Front na Ibarskoj mag.", value: "150 m" },
+      ],
+    },
   },
 
   portfolio: {
@@ -102,6 +110,15 @@ export const realEstate: RealEstateContent = {
         note: "Garažna parking mesta",
       },
     ],
+    typeLabels: {
+      retail: "Poslovni lokal",
+      office: "Kancelarija",
+      apartment: "Poslovni apartman",
+      industrial: "Industrijsko zemljište",
+      parking: "Garažno parking mesto",
+      equipment: "Oprema",
+      vehicle: "Vozilo",
+    },
   },
 
   industrial: {
@@ -144,6 +161,10 @@ export const realEstate: RealEstateContent = {
         variant: "primary",
       },
     ],
+    totalLabel: "Ukupno / na potvrdu",
+    mapAriaLabel: "Mapa industrijske zone — u pripremi",
+    mapTodoLabel: "TODO · mapa",
+    frontageAnnotation: "150 M · IBARSKA MAGISTRALA",
   },
 
   planned: {
@@ -248,6 +269,29 @@ export const realEstate: RealEstateContent = {
         imagePlaceholder: "Gastro oprema, skladište",
       },
     ],
+    filterToolbarAriaLabel: "Filteri ponuda",
+    filterTypeLabel: "Tip",
+    filterStatusLabel: "Status",
+    filterAllLabel: "Sve",
+    countTemplate: "{shown} od {total} jedinica",
+    emptyText: "Nema ponuda koje odgovaraju trenutnom filteru.",
+    emptyResetLabel: "Resetuj filtere",
+    unitCtaLabel: "Upit →",
+    photoTodoLabel: "TODO · fotografija",
+    typeLabels: {
+      retail: "Poslovni lokal",
+      office: "Kancelarija",
+      apartment: "Poslovni apartman",
+      industrial: "Industrijsko zemljište",
+      parking: "Parking mesto",
+      equipment: "Oprema",
+      vehicle: "Vozilo",
+    },
+    statusLabels: {
+      "for-rent": "Za zakup",
+      "for-sale": "Za prodaju",
+      leased: "Izdato",
+    },
   },
 
   investmentInterest: {
