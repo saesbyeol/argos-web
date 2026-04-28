@@ -139,9 +139,14 @@ export const home: HomeContent = {
         description:
           "Šest supermarketa, pet drinkstore objekata i veleprodajni centar u Lazarevcu. Ovlašćeni distributer preko 25 godina za Coca-Cola HBC, Carlsberg, Pernod Ricard, Diageo, Heineken, PepsiCo i druge.",
         status: "active",
+        image: {
+          src: "/mpvp-retail.png",
+          alt: "Porodica u kupovini u Argos supermarketu — kolica puna namirnica",
+          width: 1122,
+          height: 1402,
+        },
         imagePlaceholder: {
-          // TODO(photo): fotografija distributivnog centra / flote vozila.
-          caption: "Distributivni centar, Lazarevac",
+          caption: "Maloprodajni objekat Argos",
           tone: "warm",
         },
       },
