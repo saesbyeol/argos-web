@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { shared } from "@/content/sr/shared";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { MeanderMotif } from "@/components/ui/MeanderMotif";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -9,11 +8,6 @@ export function Footer() {
 
   return (
     <footer className="relative mt-32 bg-[color:var(--bg-inverse)] text-[color:var(--ink-on-inverse)] grain-overlay grain-overlay--inverse">
-      {/* Hairline meander along the top — the only explicitly Greek motif in the chrome */}
-      <div className="absolute inset-x-0 -top-px h-8 overflow-hidden text-[color:var(--accent-secondary)]">
-        <MeanderMotif className="h-full opacity-[0.18]" repeats={28} />
-      </div>
-
       <div className="container-editorial relative grid gap-14 pt-24 pb-14 md:grid-cols-12">
         {/* Column 1 — brand + tagline + contacts */}
         <div className="md:col-span-5 flex flex-col gap-5">

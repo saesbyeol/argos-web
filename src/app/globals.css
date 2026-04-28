@@ -166,11 +166,6 @@
   mix-blend-mode: overlay;
 }
 
-.meander-bleed {
-  opacity: 0.045;
-  pointer-events: none;
-}
-
 /* =========================================================================
    Eyebrow label — distinctive small-caps monospace stamp
    ========================================================================= */

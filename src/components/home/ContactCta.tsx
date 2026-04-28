@@ -1,15 +1,10 @@
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { MeanderMotif } from "@/components/ui/MeanderMotif";
 import type { ContactCtaContent } from "@/content/types";
 
 export function ContactCta({ content }: { content: ContactCtaContent }) {
   return (
     <section className="relative overflow-hidden bg-[color:var(--bg-inverse)] text-[color:var(--ink-on-inverse)] grain-overlay grain-overlay--inverse py-28 md:py-40">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-6 text-[color:var(--accent-secondary)] opacity-[0.16]">
-        <MeanderMotif repeats={30} className="h-full" />
-      </div>
-
       <div className="container-editorial relative grid items-end gap-10 md:grid-cols-12 md:gap-14">
         <div className="md:col-span-8 flex flex-col gap-6">
           <Eyebrow tone="inverse">{content.eyebrow}</Eyebrow>

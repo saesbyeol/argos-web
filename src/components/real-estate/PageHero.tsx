@@ -2,7 +2,6 @@
 
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { MeanderMotif } from "@/components/ui/MeanderMotif";
 import type { HeroContent } from "@/content/types";
 import { motion } from "motion/react";
 
@@ -15,9 +14,6 @@ const fadeUp = {
 export function PageHero({ hero }: { hero: HeroContent }) {
   return (
     <section className="relative overflow-hidden bg-[color:var(--bg-elevated)] pt-16 pb-20 md:pt-24 md:pb-28 border-b border-[color:var(--border-subtle)]">
-      <div className="pointer-events-none absolute -top-2 right-[-10%] w-[60%] text-[color:var(--accent-primary)] meander-bleed">
-        <MeanderMotif repeats={18} />
-      </div>
       <div className="container-editorial relative grid gap-8 lg:grid-cols-12">
         <motion.div
           variants={stagger}

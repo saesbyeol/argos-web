@@ -4,26 +4,21 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { HeroContent } from "@/content/types";
 import { motion } from "motion/react";
+import Image from "next/image";
 
 const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } } };
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
   show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.2, 0.7, 0.2, 1] as const } },
 };
+const fadeUpSlow = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.2, 0.7, 0.2, 1] as const, delay: 0.15 } },
+};
 
 export function Hero({ hero }: { hero: HeroContent }) {
   return (
     <section className="relative overflow-hidden pt-16 pb-24 md:pt-28 md:pb-36 grain-overlay">
-      {/* Subtle Greek-key meander bands, top-right and bottom-left — 4.5% opacity */}
-      <div className="pointer-events-none absolute -top-6 right-[-8%] w-[70%] text-[color:var(--accent-primary)] meander-bleed">
-        <MeanderMotif repeats={22} />
-      </div>
-      <div className="pointer-events-none absolute -bottom-2 left-[-12%] w-[70%] rotate-180 text-[color:var(--ink-primary)] meander-bleed">
-        <MeanderMotif repeats={22} />
-      </div>
-
-      {/* A thin vertical Byzantine red rule at the very left of the content,
-          hairline, functions as a typographic anchor for the hero. */}
       <div className="container-editorial relative">
         <motion.div
           variants={stagger}
@@ -94,6 +89,40 @@ export function Hero({ hero }: { hero: HeroContent }) {
             </div>
           </motion.aside>
         </motion.div>
+
+        {/* Headquarters — Lazarevac. Real photo, sunset-lit, the
+            ARGOS EMPORIO Group wordmark legible on the facade. Acts as
+            the signature visual of the hero and the LCP image. */}
+        <motion.figure
+          variants={fadeUpSlow}
+          initial="hidden"
+          animate="show"
+          className="relative mt-16 md:mt-20"
+        >
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm border border-[color:var(--border-subtle)] bg-[color:var(--ink-primary)]/5">
+            <Image
+              src="/headquarters-lazarevac.jpg"
+              alt="Sedište Argos Emporio Grupe u Lazarevcu pri zalasku sunca — fasada sa natpisom ARGOS EMPORIO Group"
+              fill
+              priority
+              sizes="(max-width: 1360px) 100vw, 1360px"
+              className="object-cover"
+            />
+            {/* Hairline frame inset — institutional feel */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-3 border border-[color:var(--bg-base)]/15"
+            />
+          </div>
+          <figcaption className="mt-4 flex flex-col gap-1 text-[color:var(--ink-secondary)] sm:flex-row sm:items-baseline sm:justify-between">
+            <span className="font-[var(--font-mono)] text-[0.7rem] uppercase tracking-[0.18em] text-[color:var(--ink-muted)]">
+              Sedište · Ibarski put 2, Lazarevac
+            </span>
+            <span className="font-[var(--font-display)] italic text-[0.95rem]">
+              25 km od centra Beograda · 33 godine na istoj adresi
+            </span>
+          </figcaption>
+        </motion.figure>
       </div>
     </section>
   );
