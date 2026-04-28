@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { MeanderMotif } from "@/components/ui/MeanderMotif";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { HeroContent } from "@/content/types";
 import { motion } from "motion/react";

@@ -78,45 +78,51 @@
    Base element reset + typography
    ========================================================================= */
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+/* Base styles live in the `base` layer so Tailwind utilities (which sit in
+   the later `utilities` layer) can override them. Without this, raw element
+   selectors like `h2 { color: ... }` win over utility classes — and dark
+   sections lose their headings. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-rendering: optimizeLegibility;
-}
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
 
-body {
-  background: var(--bg-base);
-  color: var(--ink-primary);
-  font-family: var(--font-sans);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  font-feature-settings: "ss01", "cv11";
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  body {
+    background: var(--bg-base);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: var(--lh-heading);
-  color: var(--ink-primary);
-}
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: var(--lh-heading);
+    color: var(--ink-primary);
+  }
 
-::selection {
-  background: var(--accent-primary);
-  color: var(--bg-base);
-}
+  ::selection {
+    background: var(--accent-primary);
+    color: var(--bg-base);
+  }
 
-:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 3px;
-  border-radius: 2px;
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 }
 
 /* =========================================================================
