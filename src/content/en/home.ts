@@ -54,6 +54,10 @@ export const home: HomeContent = {
         },
       ],
     },
+    backdrop: {
+      src: "/headquarters-lazarevac.jpg",
+      alt: "",
+    },
   },
 
   trustBar: {
@@ -133,8 +137,14 @@ export const home: HomeContent = {
         description:
           "Six supermarkets, five drinkstore outlets and a wholesale centre in Lazarevac. Authorised distributor for over 25 years for Coca-Cola HBC, Carlsberg, Pernod Ricard, Diageo, Heineken, PepsiCo and others.",
         status: "active",
+        image: {
+          src: "/mpvp-retail.png",
+          alt: "Family shopping at an Argos supermarket — cart filled with groceries",
+          width: 1122,
+          height: 1402,
+        },
         imagePlaceholder: {
-          caption: "Distribution centre, Lazarevac",
+          caption: "Argos retail outlet",
           tone: "warm",
         },
       },
@@ -165,8 +175,15 @@ export const home: HomeContent = {
         description:
           "A portfolio of commercial premises in Belgrade with long-term tenants (Raiffeisen, NLB Komercijalna, MTS, Metalac), plus ~24,000 m² in Lazarevac's industrial zone with 150 m of frontage on the Ibarska highway.",
         status: "active",
+        image: {
+          src: "/nekretnine.png",
+          alt: "Modern office-building corridor — glass-walled meeting rooms on one side and a lift on the other",
+          width: 1448,
+          height: 1086,
+          objectPosition: "center",
+        },
         imagePlaceholder: {
-          caption: "Industrial zone, Lazarevac",
+          caption: "Commercial premises in the portfolio, Belgrade",
           tone: "cool",
         },
       },
@@ -178,8 +195,14 @@ export const home: HomeContent = {
         description:
           "Historic importer for Balconi (Italy), Disney confectionery licences and MG Distillery (Spain). Activity is paused by management decision; import and export remain on the table for the right opportunity.",
         status: "standby",
+        image: {
+          src: "/impex-globe.png",
+          alt: "Glass globe on a corporate desk with a world map in the background — symbol of import-export business",
+          width: 1122,
+          height: 1402,
+        },
         imagePlaceholder: {
-          caption: "ImpEx warehouse, Lazarevac",
+          caption: "Global business reach",
           tone: "cool",
         },
       },
