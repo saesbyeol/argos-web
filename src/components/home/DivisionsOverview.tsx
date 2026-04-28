@@ -2,15 +2,20 @@
 
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { DivisionSummary } from "@/content/types";
+import type { Locale } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
 interface DivisionsOverviewProps {
+  locale: Locale;
   eyebrow: string;
   headline: string;
   intro: string;
+  standbyLabel: string;
+  discoverLabel: string;
+  photoTodoLabel: string;
   items: DivisionSummary[];
 }
 
@@ -24,7 +29,16 @@ interface DivisionsOverviewProps {
  *
  * The signature interaction of the homepage.
  */
-export function DivisionsOverview({ eyebrow, headline, intro, items }: DivisionsOverviewProps) {
+export function DivisionsOverview({
+  locale,
+  eyebrow,
+  headline,
+  intro,
+  standbyLabel,
+  discoverLabel,
+  photoTodoLabel,
+  items,
+}: DivisionsOverviewProps) {
   const [activeKey, setActiveKey] = useState<string | null>(items[0]?.key ?? null);
   const active = items.find((i) => i.key === activeKey) ?? items[0];
 
@@ -55,7 +69,7 @@ export function DivisionsOverview({ eyebrow, headline, intro, items }: Divisions
           {items.map((d, i) => (
             <li key={d.key}>
               <Link
-                href={`/sr/${d.slug}`}
+                href={`/${locale}/${d.slug}`}
                 onMouseEnter={() => setActiveKey(d.key)}
                 onFocus={() => setActiveKey(d.key)}
                 className={cn(
@@ -79,7 +93,7 @@ export function DivisionsOverview({ eyebrow, headline, intro, items }: Divisions
                     {d.status === "standby" && (
                       <span className="inline-flex items-center gap-2 rounded-full border border-[color:var(--accent-primary)]/40 px-2.5 py-[3px] font-[var(--font-mono)] text-[0.62rem] uppercase tracking-[0.16em] text-[color:var(--accent-primary)]">
                         <span className="h-[6px] w-[6px] rounded-full bg-[color:var(--accent-primary)]" aria-hidden="true" />
-                        Na čekanju
+                        {standbyLabel}
                       </span>
                     )}
                   </div>
@@ -90,15 +104,14 @@ export function DivisionsOverview({ eyebrow, headline, intro, items }: Divisions
                     {d.description}
                   </p>
 
-                  {/* Mobile: inline placeholder image (desktop handles it in the right column) */}
+                  {/* Mobile: inline preview (desktop handles it in the right column).
+                      No `transition-all` here — it would animate the image's
+                      first paint and read as a glitch on scroll-into-view. */}
                   <div
                     aria-hidden={activeKey !== d.key}
-                    className={cn(
-                      "lg:hidden mt-4 overflow-hidden rounded-sm border border-[color:var(--border-subtle)] bg-[color:var(--bg-elevated)]",
-                      "transition-all duration-[var(--dur-med)]",
-                    )}
+                    className="lg:hidden mt-4 overflow-hidden rounded-sm border border-[color:var(--border-subtle)] bg-[color:var(--bg-elevated)]"
                   >
-                    <DivisionPreview division={d} />
+                    <DivisionPreview division={d} photoTodoLabel={photoTodoLabel} />
                   </div>
                 </div>
 
@@ -106,7 +119,7 @@ export function DivisionsOverview({ eyebrow, headline, intro, items }: Divisions
                   aria-hidden="true"
                   className="hidden md:inline-flex mt-2 items-center gap-2 text-[0.82rem] font-[var(--font-mono)] uppercase tracking-[0.14em] text-[color:var(--ink-muted)] group-hover:text-[color:var(--accent-primary)]"
                 >
-                  Otkrij
+                  {discoverLabel}
                   <svg width="12" height="10" viewBox="0 0 12 10" className="transition-transform duration-[var(--dur-med)] group-hover:translate-x-1">
                     <path d="M0 5h9M6 1l3 4-3 4" fill="none" stroke="currentColor" strokeWidth="1.25" />
                   </svg>
@@ -116,11 +129,35 @@ export function DivisionsOverview({ eyebrow, headline, intro, items }: Divisions
           ))}
         </ul>
 
-        {/* Desktop-only image pane, tied to the hovered row */}
+        {/* Desktop-only image pane, tied to the hovered row.
+            All four previews are mounted simultaneously and stacked
+            absolutely — only the active one is opaque. This means every
+            image is loaded eagerly on first paint of the section, so
+            hovering between rows is an instant opacity crossfade rather
+            than a fresh src-swap-and-reload (which read as a glitch). */}
         <aside className="hidden lg:block lg:col-span-4 relative">
           <div className="sticky top-28">
-            <div className="aspect-[4/5] overflow-hidden rounded-sm border border-[color:var(--border-subtle)] bg-[color:var(--bg-elevated)]">
-              {active && <DivisionPreview division={active} tall />}
+            <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-[color:var(--border-subtle)] bg-[color:var(--bg-elevated)]">
+              {items.map((d) => {
+                const isActive = active?.key === d.key;
+                return (
+                  <div
+                    key={d.key}
+                    aria-hidden={!isActive}
+                    className={cn(
+                      "absolute inset-0 transition-opacity duration-[var(--dur-med)] ease-[var(--ease-out)]",
+                      isActive ? "opacity-100" : "opacity-0",
+                    )}
+                  >
+                    <DivisionPreview
+                      division={d}
+                      photoTodoLabel={photoTodoLabel}
+                      tall
+                      eager
+                    />
+                  </div>
+                );
+              })}
             </div>
             <p className="mt-4 font-[var(--font-mono)] text-[0.7rem] uppercase tracking-[0.16em] text-[color:var(--ink-muted)]">
               {active ? active.imagePlaceholder.caption : ""}
@@ -134,10 +171,17 @@ export function DivisionsOverview({ eyebrow, headline, intro, items }: Divisions
 
 function DivisionPreview({
   division,
+  photoTodoLabel,
   tall,
+  eager,
 }: {
   division: DivisionSummary;
+  photoTodoLabel: string;
   tall?: boolean;
+  /** When true, drop next/image's lazy default — used in the desktop right-rail
+   *  where all four cards are mounted at once and we want the crossfade to be
+   *  instant rather than waiting on a fresh fetch. */
+  eager?: boolean;
 }) {
   // When the client supplies a real image, render it. Otherwise fall back to
   // the gradient placeholder with a TODO(photo) marker so the gap is obvious.
@@ -155,7 +199,8 @@ function DivisionPreview({
           fill
           sizes="(max-width: 1024px) 100vw, 360px"
           className="object-cover"
-          style={{ objectPosition: "center top" }}
+          style={{ objectPosition: division.image.objectPosition ?? "center top" }}
+          loading={eager ? "eager" : "lazy"}
         />
       </div>
     );
@@ -178,7 +223,7 @@ function DivisionPreview({
       {/* TODO(photo): replace with real photography (warehouse / fleet / wine bar / industrial zone) */}
       <div className={cn("absolute inset-0 flex flex-col justify-between p-6", warm ? "text-[color:var(--ink-primary)]" : "text-[color:var(--ink-on-inverse)]")}>
         <p className="font-[var(--font-mono)] text-[0.68rem] uppercase tracking-[0.2em] opacity-75">
-          TODO · fotografija
+          {photoTodoLabel}
         </p>
         <div>
           <p className="font-[var(--font-display)] text-[1.45rem] leading-[1.1]">
