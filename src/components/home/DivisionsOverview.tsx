@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 interface DivisionsOverviewProps {
   locale: Locale;
@@ -187,22 +187,11 @@ function DivisionPreview({
   // the gradient placeholder with a TODO(photo) marker so the gap is obvious.
   if (division.image) {
     return (
-      <div
-        className={cn(
-          "relative w-full bg-[color:var(--bg-elevated)]",
-          tall ? "h-full" : "aspect-[4/5] sm:aspect-[16/10]",
-        )}
-      >
-        <Image
-          src={division.image.src}
-          alt={division.image.alt}
-          fill
-          sizes="(max-width: 1024px) 100vw, 360px"
-          className="object-cover"
-          style={{ objectPosition: division.image.objectPosition ?? "center top" }}
-          loading={eager ? "eager" : "lazy"}
-        />
-      </div>
+      <DivisionImageFrame
+        image={division.image}
+        tall={tall}
+        eager={eager}
+      />
     );
   }
 
@@ -234,6 +223,55 @@ function DivisionPreview({
           </p>
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * Wrapper that fades the image in on first decode. Without this, an image
+ * goes from invisible (cream wrapper bg) to fully painted in a single frame —
+ * which reads as a glitch when several images come in at slightly different
+ * times. The callback ref handles cache hits where `onLoad` may not fire,
+ * by checking `complete` synchronously when the img mounts.
+ */
+function DivisionImageFrame({
+  image,
+  tall,
+  eager,
+}: {
+  image: NonNullable<DivisionSummary["image"]>;
+  tall?: boolean;
+  eager?: boolean;
+}) {
+  const [loaded, setLoaded] = useState(false);
+
+  const imgRefCallback = useCallback((node: HTMLImageElement | null) => {
+    if (node && node.complete && node.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, []);
+
+  return (
+    <div
+      className={cn(
+        "relative w-full bg-[color:var(--bg-elevated)]",
+        tall ? "h-full" : "aspect-[4/5] sm:aspect-[16/10]",
+      )}
+    >
+      <Image
+        ref={imgRefCallback}
+        src={image.src}
+        alt={image.alt}
+        fill
+        sizes="(max-width: 1024px) 100vw, 360px"
+        className={cn(
+          "object-cover transition-opacity duration-[420ms] ease-[var(--ease-out)]",
+          loaded ? "opacity-100" : "opacity-0",
+        )}
+        style={{ objectPosition: image.objectPosition ?? "center top" }}
+        loading={eager ? "eager" : "lazy"}
+        onLoad={() => setLoaded(true)}
+      />
     </div>
   );
 }
