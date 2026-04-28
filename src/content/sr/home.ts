@@ -58,6 +58,12 @@ export const home: HomeContent = {
         },
       ],
     },
+    figure: {
+      src: "/headquarters-lazarevac.jpg",
+      alt: "Sedište Argos Emporio Grupe u Lazarevcu pri zalasku sunca — fasada sa natpisom ARGOS EMPORIO Group",
+      captionLeft: "Sedište · Ibarski put 2, Lazarevac",
+      captionRight: "25 km od centra Beograda · 33 godine na istoj adresi",
+    },
   },
 
   trustBar: {
@@ -177,9 +183,15 @@ export const home: HomeContent = {
         description:
           "Portfolio poslovnih prostora u Beogradu sa dugoročnim zakupcima (Raiffeisen, NLB Komercijalna, MTS, Metalac), plus ~24.000 m² u industrijskoj zoni Lazarevca sa 150 m fronta na Ibarskoj magistrali.",
         status: "active",
+        image: {
+          src: "/nekretnine.png",
+          alt: "Hodnik moderne poslovne zgrade — staklene pregrade kancelarija sa jedne strane i lift sa druge",
+          width: 1448,
+          height: 1086,
+          objectPosition: "center",
+        },
         imagePlaceholder: {
-          // TODO(photo): aerofoto industrijske zone / fasada ključne poslovne nekretnine.
-          caption: "Industrijska zona, Lazarevac",
+          caption: "Poslovni prostor u portfoliu, Beograd",
           tone: "cool",
         },
       },
@@ -191,9 +203,14 @@ export const home: HomeContent = {
         description:
           "Istorijski nosioci uvoza za Balconi (Italija), Disney konditorske licence i MG Distillery (Španija). Aktivnosti privremeno pauzirane odlukom uprave; uvoz i izvoz ostaju u fokusu za prave prilike.",
         status: "standby",
+        image: {
+          src: "/impex-globe.png",
+          alt: "Stakleni globus na poslovnom stolu sa mapom sveta u pozadini — simbol uvozno-izvoznog poslovanja",
+          width: 1122,
+          height: 1402,
+        },
         imagePlaceholder: {
-          // TODO(photo): arhivska fotografija uvezene robe ili praznog skladišta.
-          caption: "Skladište ImpEx, Lazarevac",
+          caption: "Globalni poslovni domet",
           tone: "cool",
         },
       },
