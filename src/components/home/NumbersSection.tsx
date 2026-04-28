@@ -8,6 +8,8 @@ import { useEffect, useRef } from "react";
 interface NumbersSectionProps {
   eyebrow: string;
   headline: string;
+  footnote: string;
+  provisionalPrefix: string;
   items: Stat[];
 }
 
@@ -17,7 +19,13 @@ interface NumbersSectionProps {
  * when prefers-reduced-motion is active — controlled via `amount` threshold
  * and the `animate` fn honoring reduced motion internally.
  */
-export function NumbersSection({ eyebrow, headline, items }: NumbersSectionProps) {
+export function NumbersSection({
+  eyebrow,
+  headline,
+  footnote,
+  provisionalPrefix,
+  items,
+}: NumbersSectionProps) {
   return (
     <section className="relative border-b border-[color:var(--border-subtle)] py-24 md:py-32">
       <div className="container-editorial">
@@ -32,13 +40,13 @@ export function NumbersSection({ eyebrow, headline, items }: NumbersSectionProps
             </h2>
           </div>
           <p className="max-w-[40ch] text-[0.95rem] text-[color:var(--ink-secondary)]">
-            Figure bez poenti. Neke su zaokružene, neke na potvrdu klijenta; sve odražavaju tekući obim grupe.
+            {footnote}
           </p>
         </div>
 
         <dl className="grid grid-cols-1 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((s, i) => (
-            <StatCell key={i} stat={s} />
+            <StatCell key={i} stat={s} provisionalPrefix={provisionalPrefix} />
           ))}
         </dl>
       </div>
@@ -46,15 +54,14 @@ export function NumbersSection({ eyebrow, headline, items }: NumbersSectionProps
   );
 }
 
-function StatCell({ stat }: { stat: Stat }) {
+function StatCell({ stat, provisionalPrefix }: { stat: Stat; provisionalPrefix: string }) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const mv = useMotionValue(0);
   const inView = useInView(ref, { amount: 0.6, once: true });
 
-  // Format the value: large numbers get thousand separators; decimals preserved up to 0.
   const rounded = useTransform(mv, (v) => {
     const n = Math.round(v);
-    return n.toLocaleString("sr-RS");
+    return n.toLocaleString();
   });
 
   useEffect(() => {
@@ -76,12 +83,19 @@ function StatCell({ stat }: { stat: Stat }) {
   return (
     <div className="border-l border-[color:var(--ink-primary)]/15 pl-5 sm:pl-8 first:border-l-0 first:pl-0 sm:first:border-l sm:first:pl-8 lg:first:border-l-0 lg:first:pl-0">
       <dt className="font-[var(--font-mono)] text-[0.68rem] uppercase tracking-[0.18em] text-[color:var(--ink-muted)]">
-        {stat.provisional ? "U potvrdi · " : ""}
-        {String(stat.label).length > 38 ? stat.label : stat.label}
+        {stat.provisional ? provisionalPrefix : ""}
+        {stat.label}
       </dt>
       <dd
-        className="mt-4 font-[var(--font-display)] font-normal leading-[0.95] tracking-[-0.02em] text-[color:var(--ink-primary)]"
-        style={{ fontSize: "clamp(3rem, 2rem + 5vw, 5.5rem)" }}
+        // `tabular-nums` locks every digit to the same advance width so the
+        // count-up animation doesn't oscillate the rendered text width frame
+        // by frame. `whitespace-nowrap` keeps the suffix on the same line as
+        // the number even when the final value is wide (e.g. "24.000 m²"),
+        // which previously could wrap to a second line at certain viewports
+        // — that wrap is what made the Divisions section jump downward as
+        // the count-up ran.
+        className="mt-4 font-[var(--font-display)] font-normal leading-[0.95] tracking-[-0.02em] text-[color:var(--ink-primary)] tabular-nums whitespace-nowrap"
+        style={{ fontSize: "clamp(3rem, 2rem + 5vw, 5.5rem)", fontVariantNumeric: "tabular-nums" }}
       >
         {stat.prefix && (
           <span className="font-[var(--font-display)] text-[0.55em] align-top text-[color:var(--ink-secondary)]">
@@ -93,7 +107,7 @@ function StatCell({ stat }: { stat: Stat }) {
         </span>
         <span className="sr-only">
           {stat.prefix ?? ""}
-          {stat.value.toLocaleString("sr-RS")}
+          {stat.value.toLocaleString()}
           {stat.suffix ?? ""}
         </span>
         {stat.suffix && (
