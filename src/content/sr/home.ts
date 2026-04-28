@@ -84,7 +84,7 @@ export const home: HomeContent = {
     brand("heineken", "Heineken", "argos-brendovi-heineken.jpg", [320, 160]),
     brand("pepsi", "PepsiCo", "argos-brendovi-pepsi.jpg", [320, 160]),
     brand("carlsberg", "Carlsberg", "argos-brendovi-carlsberg.jpg", [320, 160]),
-    brand("pernod", "Pernod Ricard", "argos-brendovi-pernod-ricard.jpg", [320, 160]),
+    brand("pernod", "Pernod Ricard", "/brands/pernod-ricard.svg", [2500, 2500]),
     brand("diageo", "Diageo", "argos-brendovi-diageo.jpg", [320, 160]),
     brand("henkel", "Henkel", "argos-brendovi-henkel.jpg", [320, 160]),
     brand("knjaz", "Knjaz Miloš", "argos-brendovi-knjaz-milos.jpg", [320, 160]),
