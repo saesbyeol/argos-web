@@ -52,8 +52,7 @@ function BrandTile({ brand }: { brand: Brand }) {
       className={cn(
         "flex items-center justify-center shrink-0",
         "h-16 md:h-20 w-[140px] md:w-[160px]",
-        "opacity-75 grayscale transition-all duration-[var(--dur-med)] ease-[var(--ease-out)]",
-        "hover:opacity-100 hover:grayscale-0",
+        "transition-transform duration-[var(--dur-med)] ease-[var(--ease-out)] hover:scale-[1.04]",
       )}
     >
       <Image
