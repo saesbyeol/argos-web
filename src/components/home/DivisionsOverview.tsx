@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 interface DivisionsOverviewProps {
   locale: Locale;
@@ -153,7 +153,7 @@ export function DivisionsOverview({
                       division={d}
                       photoTodoLabel={photoTodoLabel}
                       tall
-                      eager
+                      priority
                     />
                   </div>
                 );
@@ -173,15 +173,15 @@ function DivisionPreview({
   division,
   photoTodoLabel,
   tall,
-  eager,
+  priority,
 }: {
   division: DivisionSummary;
   photoTodoLabel: string;
   tall?: boolean;
-  /** When true, drop next/image's lazy default — used in the desktop right-rail
-   *  where all four cards are mounted at once and we want the crossfade to be
-   *  instant rather than waiting on a fresh fetch. */
-  eager?: boolean;
+  /** Promote the underlying image to priority loading — used in the desktop
+   *  right-rail so all four photos are preloaded via <link rel="preload"> and
+   *  ready before the section ever enters the viewport. */
+  priority?: boolean;
 }) {
   // When the client supplies a real image, render it. Otherwise fall back to
   // the gradient placeholder with a TODO(photo) marker so the gap is obvious.
@@ -190,7 +190,7 @@ function DivisionPreview({
       <DivisionImageFrame
         image={division.image}
         tall={tall}
-        eager={eager}
+        priority={priority}
       />
     );
   }
@@ -228,29 +228,24 @@ function DivisionPreview({
 }
 
 /**
- * Wrapper that fades the image in on first decode. Without this, an image
- * goes from invisible (cream wrapper bg) to fully painted in a single frame —
- * which reads as a glitch when several images come in at slightly different
- * times. The callback ref handles cache hits where `onLoad` may not fire,
- * by checking `complete` synchronously when the img mounts.
+ * Aspect-ratio-locked frame that holds a division photo. The cream wrapper
+ * background fills the box until the image paints, so there's no layout
+ * shift on load. We deliberately skip an opacity fade-in — animating the
+ * paint moment draws the eye to it and reads as a flicker; letting the
+ * image just appear in a stable box reads as nothing happening at all.
+ *
+ * `priority` upgrades to next/image's preload path so the four desktop
+ * rail photos are already in cache before the section enters the viewport.
  */
 function DivisionImageFrame({
   image,
   tall,
-  eager,
+  priority,
 }: {
   image: NonNullable<DivisionSummary["image"]>;
   tall?: boolean;
-  eager?: boolean;
+  priority?: boolean;
 }) {
-  const [loaded, setLoaded] = useState(false);
-
-  const imgRefCallback = useCallback((node: HTMLImageElement | null) => {
-    if (node && node.complete && node.naturalWidth > 0) {
-      setLoaded(true);
-    }
-  }, []);
-
   return (
     <div
       className={cn(
@@ -259,18 +254,13 @@ function DivisionImageFrame({
       )}
     >
       <Image
-        ref={imgRefCallback}
         src={image.src}
         alt={image.alt}
         fill
         sizes="(max-width: 1024px) 100vw, 360px"
-        className={cn(
-          "object-cover transition-opacity duration-[420ms] ease-[var(--ease-out)]",
-          loaded ? "opacity-100" : "opacity-0",
-        )}
+        className="object-cover"
         style={{ objectPosition: image.objectPosition ?? "center top" }}
-        loading={eager ? "eager" : "lazy"}
-        onLoad={() => setLoaded(true)}
+        priority={priority}
       />
     </div>
   );
