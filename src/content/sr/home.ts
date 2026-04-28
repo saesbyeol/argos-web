@@ -12,7 +12,11 @@ const brand = (
 ): Brand => ({
   key,
   name,
-  logoUrl: `${BRAND_BASE}/${file}`,
+  // Absolute paths (`/...`) and full URLs (`http(s)://...`) pass through
+  // unchanged; bare filenames fall back to the legacy hosted location while
+  // we migrate logos to local press-kit assets.
+  logoUrl:
+    file.startsWith("/") || file.startsWith("http") ? file : `${BRAND_BASE}/${file}`,
   width: size[0],
   height: size[1],
   sinceYears,
@@ -58,11 +62,9 @@ export const home: HomeContent = {
         },
       ],
     },
-    figure: {
+    backdrop: {
       src: "/headquarters-lazarevac.jpg",
-      alt: "Sedište Argos Emporio Grupe u Lazarevcu pri zalasku sunca — fasada sa natpisom ARGOS EMPORIO Group",
-      captionLeft: "Sedište · Ibarski put 2, Lazarevac",
-      captionRight: "25 km od centra Beograda · 33 godine na istoj adresi",
+      alt: "",
     },
   },
 
@@ -88,7 +90,7 @@ export const home: HomeContent = {
     brand("knjaz", "Knjaz Miloš", "argos-brendovi-knjaz-milos.jpg", [320, 160]),
     brand("nectar", "Nectar", "argos-brendovi-nectar.jpg", [320, 160]),
     brand("ballantines", "Ballantine's", "argos-brendovi-ballantines.jpg", [320, 160]),
-    brand("apatinska", "Apatinska pivara (Molson Coors)", "argos-brendovi-apatinska.jpg", [320, 160]),
+    brand("apatinska", "Apatinska pivara (Molson Coors)", "/brands/apatinska-pivara.jpg", [560, 391]),
     brand("doncafe", "Doncafe", "argos-brendovi-doncafe.jpg", [320, 160]),
     brand("bambi", "Bambi", "argos-brendovi-bambi.jpg", [320, 160]),
     brand("bip", "BIP", "argos-brendovi-bip.jpg", [320, 160]),
