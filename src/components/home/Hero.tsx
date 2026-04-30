@@ -144,7 +144,10 @@ export function Hero({ hero }: { hero: HeroContent }) {
                   priority
                   sizes="(max-width: 1024px) 100vw, 560px"
                   className="object-cover"
-                  style={{ objectPosition: "center 45%" }}
+                  // The building sits right-of-centre in the source frame;
+                  // shift focus rightward so it stays centred when the
+                  // landscape photo is cropped into the portrait panel.
+                  style={{ objectPosition: "66% 45%" }}
                 />
               </motion.div>
               {/* Bottom gradient just inside the frame so the caption
