@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/utils";
 import { getContent } from "@/content";
+import { NavOffset } from "@/components/layout/NavOffset";
 import { Hero } from "@/components/home/Hero";
 import { TrustBar } from "@/components/home/TrustBar";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
@@ -94,6 +95,7 @@ export default async function HomePage({
   return (
     <>
       <OrganizationLd />
+      <NavOffset />
       <Hero hero={home.hero} />
       <TrustBar data={home.trustBar} ariaLabel={shared.ui.trustBar.ariaLabel} />
       <BrandMarquee

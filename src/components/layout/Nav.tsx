@@ -8,28 +8,20 @@ import { useEffect, useMemo, useState } from "react";
 import { Logo } from "./Logo";
 
 /**
- * Sticky navigation bar with three visual states:
+ * Sticky translucent navigation bar.
  *
- * - **Dark hero overlay** (homepage, at top): fully transparent with white
- *   type, for sitting on top of the bold full-bleed hero photograph.
- * - **At top, no hero**: warm translucent cream with backdrop blur (the
- *   default chrome on every other page).
- * - **Scrolled**: solid cream + hairline border + scroll-progress rail.
- *
- * Mobile gets a full-screen staggered overlay menu. Language toggle swaps
- * the leading `/sr` ↔ `/en` segment of the path so the user lands on the
- * same page in the other locale.
+ * - Two visual states: at-top (translucent cream with backdrop blur) and
+ *   scrolled (solid cream + hairline border + scroll-progress rail).
+ * - Mobile opens a full-screen overlay menu with a staggered list.
+ * - Language toggle swaps the leading `/sr` ↔ `/en` segment of the path,
+ *   preserving the rest (so the user lands on the same page in the other
+ *   locale).
  */
 export function Nav({ locale, shared }: { locale: Locale; shared: SharedContent }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  // Homepage is the only route with the dark full-bleed hero, so it's the
-  // only one that lets the nav go transparent at the top of the page.
-  const isHomepage = pathname === `/${locale}` || pathname === `/${locale}/`;
-  const overlay = isHomepage && !scrolled && !menuOpen;
 
   useEffect(() => {
     let frame = 0;
@@ -70,11 +62,9 @@ export function Nav({ locale, shared }: { locale: Locale; shared: SharedContent 
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-[var(--dur-med)] ease-[var(--ease-out)]",
-        overlay
-          ? "bg-transparent"
-          : scrolled
-            ? "bg-[color:var(--bg-base)]/92 backdrop-blur-md"
-            : "bg-[color:var(--bg-base)]/40 backdrop-blur-sm",
+        scrolled
+          ? "bg-[color:var(--bg-base)]/92 backdrop-blur-md"
+          : "bg-[color:var(--bg-base)]/40 backdrop-blur-sm",
       )}
     >
       <div
@@ -85,7 +75,7 @@ export function Nav({ locale, shared }: { locale: Locale; shared: SharedContent 
             : "border-b border-transparent",
         )}
       >
-        <Logo href={`/${locale}`} tone={overlay ? "inverse" : "default"} />
+        <Logo href={`/${locale}`} />
 
         <nav
           aria-label={shared.ui.nav.primaryAriaLabel}
@@ -102,9 +92,7 @@ export function Nav({ locale, shared }: { locale: Locale; shared: SharedContent 
                   "py-2 transition-colors duration-[var(--dur-fast)]",
                   active
                     ? "text-[color:var(--accent-primary)]"
-                    : overlay
-                      ? "text-[color:var(--ink-on-inverse)]/85 hover:text-[color:var(--ink-on-inverse)]"
-                      : "text-[color:var(--ink-primary)] hover:text-[color:var(--accent-primary)]",
+                    : "text-[color:var(--ink-primary)] hover:text-[color:var(--accent-primary)]",
                 )}
               >
                 {link.label}
@@ -127,36 +115,15 @@ export function Nav({ locale, shared }: { locale: Locale; shared: SharedContent 
               const label = shared.nav.localeToggle[l];
               return (
                 <span key={l} className="contents">
-                  {i > 0 && (
-                    <span
-                      className={cn(
-                        overlay
-                          ? "text-[color:var(--ink-on-inverse)]/40"
-                          : "text-[color:var(--ink-muted)]",
-                      )}
-                    >
-                      /
-                    </span>
-                  )}
+                  {i > 0 && <span className="text-[color:var(--ink-muted)]">/</span>}
                   {active ? (
-                    <span
-                      className={cn(
-                        overlay
-                          ? "text-[color:var(--ink-on-inverse)]"
-                          : "text-[color:var(--ink-primary)]",
-                      )}
-                      aria-current="true"
-                    >
+                    <span className="text-[color:var(--ink-primary)]" aria-current="true">
                       {label}
                     </span>
                   ) : (
                     <Link
                       href={swapLocaleInPath(pathname ?? `/${locale}`, l)}
-                      className={cn(
-                        overlay
-                          ? "text-[color:var(--ink-on-inverse)]/55 hover:text-[color:var(--ink-on-inverse)]"
-                          : "text-[color:var(--ink-muted)] hover:text-[color:var(--ink-primary)]",
-                      )}
+                      className="text-[color:var(--ink-muted)] hover:text-[color:var(--ink-primary)]"
                       hrefLang={l}
                     >
                       {label}
@@ -171,9 +138,7 @@ export function Nav({ locale, shared }: { locale: Locale; shared: SharedContent 
             type="button"
             className={cn(
               "lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-sm",
-              overlay
-                ? "text-[color:var(--ink-on-inverse)] hover:bg-[color:var(--ink-on-inverse)]/10"
-                : "text-[color:var(--ink-primary)] hover:bg-[color:var(--ink-primary)]/5",
+              "text-[color:var(--ink-primary)] hover:bg-[color:var(--ink-primary)]/5",
             )}
             aria-label={menuOpen ? shared.ui.nav.burgerCloseLabel : shared.ui.nav.burgerOpenLabel}
             aria-expanded={menuOpen}

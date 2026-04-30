@@ -62,13 +62,17 @@ export interface HeroContent {
     ariaLabel: string;
     items: HeroAsideItem[];
   };
-  /** Optional decorative backdrop image rendered behind the hero copy.
-   *  Treated as a presentation image — blurred, dimmed, and parallaxed.
-   *  Captions are unused in this context. */
+  /** Optional headquarters photograph — rendered as a tall right-side
+   *  panel with parallax. The caption is overlaid bottom-left of the
+   *  image. */
   backdrop?: {
     src: string;
-    /** Empty string is acceptable since the image is decorative. */
+    /** Empty string is acceptable when the image is purely decorative,
+     *  but for the right-panel hero the photo IS content — supply
+     *  meaningful alt text. */
     alt: string;
+    /** Mono caption overlaid bottom-left over the image. */
+    caption?: string;
   };
 }
 
