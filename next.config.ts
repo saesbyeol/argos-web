@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
       },
     ],
     formats: ["image/avif", "image/webp"],
+    // Next 16 defaults qualities to [75]. Photographic hero plates need
+    // more detail retention — AVIF at q=75 visibly smooths edges. We add
+    // 90 so the hero photograph and the divisions previews can opt up
+    // explicitly via `quality={90}`.
+    qualities: [75, 90],
   },
 };
 

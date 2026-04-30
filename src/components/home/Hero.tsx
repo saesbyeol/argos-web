@@ -142,7 +142,15 @@ export function Hero({ hero }: { hero: HeroContent }) {
                   alt={hero.backdrop.alt || "Sedište Argos Emporio Grupe"}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 560px"
+                  // Bumped from the 100vw / 560px estimate to higher
+                  // breakpoints — the panel never exceeds ~720px wide on
+                  // any viewport, but giving the picker bigger sizes
+                  // makes Next request the full-resolution variant from
+                  // the optimiser, which preserves more detail.
+                  sizes="(max-width: 1024px) 100vw, 720px"
+                  // q=90 keeps fine detail (sky gradient + façade
+                  // brickwork) that AVIF flattens at the default q=75.
+                  quality={90}
                   className="object-cover"
                   // The building sits right-of-centre in the source frame;
                   // shift focus rightward so it stays centred when the
