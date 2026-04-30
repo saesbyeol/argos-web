@@ -2,39 +2,50 @@
 
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { Listing, ListingStatus, PropertyType } from "@/content/types";
+import type { Locale } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { useMemo, useState } from "react";
-
-const TYPE_LABEL: Record<PropertyType, string> = {
-  retail: "Poslovni lokal",
-  office: "Kancelarija",
-  apartment: "Poslovni apartman",
-  industrial: "Industrijsko zemljište",
-  parking: "Parking mesto",
-  equipment: "Oprema",
-  vehicle: "Vozilo",
-};
-
-const STATUS_LABEL: Record<ListingStatus, string> = {
-  "for-rent": "Za zakup",
-  "for-sale": "Za prodaju",
-  leased: "Izdato",
-};
 
 type TypeFilter = PropertyType | "all";
 type StatusFilter = ListingStatus | "all";
 
-export function ListingsGrid({
-  eyebrow,
-  headline,
-  intro,
-  items,
-}: {
+interface ListingsGridProps {
+  locale: Locale;
   eyebrow: string;
   headline: string;
   intro: string;
   items: Listing[];
-}) {
+  filterToolbarAriaLabel: string;
+  filterTypeLabel: string;
+  filterStatusLabel: string;
+  filterAllLabel: string;
+  countTemplate: string;
+  emptyText: string;
+  emptyResetLabel: string;
+  unitCtaLabel: string;
+  photoTodoLabel: string;
+  typeLabels: Record<PropertyType, string>;
+  statusLabels: Record<ListingStatus, string>;
+}
+
+export function ListingsGrid({
+  locale,
+  eyebrow,
+  headline,
+  intro,
+  items,
+  filterToolbarAriaLabel,
+  filterTypeLabel,
+  filterStatusLabel,
+  filterAllLabel,
+  countTemplate,
+  emptyText,
+  emptyResetLabel,
+  unitCtaLabel,
+  photoTodoLabel,
+  typeLabels,
+  statusLabels,
+}: ListingsGridProps) {
   const [type, setType] = useState<TypeFilter>("all");
   const [status, setStatus] = useState<StatusFilter>("all");
 
@@ -60,6 +71,10 @@ export function ListingsGrid({
     [items, type, status],
   );
 
+  const countLine = countTemplate
+    .replace("{shown}", String(filtered.length))
+    .replace("{total}", String(items.length));
+
   return (
     <section
       id="ponude"
@@ -84,38 +99,38 @@ export function ListingsGrid({
         {/* Filters */}
         <div
           role="toolbar"
-          aria-label="Filteri ponuda"
+          aria-label={filterToolbarAriaLabel}
           className="mb-10 flex flex-wrap items-center gap-x-10 gap-y-4 border-y border-[color:var(--border-subtle)] py-4"
         >
           <FilterRow
-            label="Tip"
+            label={filterTypeLabel}
             value={type}
             onChange={setType}
             options={availableTypes.map((t) => ({
               value: t,
-              label: t === "all" ? "Sve" : TYPE_LABEL[t],
+              label: t === "all" ? filterAllLabel : typeLabels[t],
             }))}
           />
           <FilterRow
-            label="Status"
+            label={filterStatusLabel}
             value={status}
             onChange={setStatus}
             options={availableStatuses.map((s) => ({
               value: s,
-              label: s === "all" ? "Sve" : STATUS_LABEL[s],
+              label: s === "all" ? filterAllLabel : statusLabels[s],
             }))}
           />
           <p
             className="ml-auto font-[var(--font-mono)] text-[0.72rem] uppercase tracking-[0.14em] text-[color:var(--ink-muted)]"
             aria-live="polite"
           >
-            {filtered.length} od {items.length} jedinica
+            {countLine}
           </p>
         </div>
 
         {filtered.length === 0 ? (
           <div className="border border-dashed border-[color:var(--border-subtle)] p-10 text-center text-[color:var(--ink-secondary)]">
-            Nema ponuda koje odgovaraju trenutnom filteru.{" "}
+            {emptyText}{" "}
             <button
               type="button"
               className="underline underline-offset-4 hover:text-[color:var(--accent-primary)]"
@@ -124,14 +139,22 @@ export function ListingsGrid({
                 setStatus("all");
               }}
             >
-              Resetuj filtere
+              {emptyResetLabel}
             </button>
             .
           </div>
         ) : (
           <ul className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((l) => (
-              <ListingCard key={l.key} listing={l} />
+              <ListingCard
+                key={l.key}
+                listing={l}
+                locale={locale}
+                unitCtaLabel={unitCtaLabel}
+                photoTodoLabel={photoTodoLabel}
+                typeLabels={typeLabels}
+                statusLabels={statusLabels}
+              />
             ))}
           </ul>
         )}
@@ -182,7 +205,21 @@ function FilterRow<V extends string>({
   );
 }
 
-function ListingCard({ listing }: { listing: Listing }) {
+function ListingCard({
+  listing,
+  locale,
+  unitCtaLabel,
+  photoTodoLabel,
+  typeLabels,
+  statusLabels,
+}: {
+  listing: Listing;
+  locale: Locale;
+  unitCtaLabel: string;
+  photoTodoLabel: string;
+  typeLabels: Record<PropertyType, string>;
+  statusLabels: Record<ListingStatus, string>;
+}) {
   return (
     <li className="group flex flex-col overflow-hidden border border-[color:var(--border-subtle)] bg-[color:var(--bg-base)] transition-colors duration-[var(--dur-med)] hover:border-[color:var(--ink-primary)]/50">
       <div
@@ -196,7 +233,6 @@ function ListingCard({ listing }: { listing: Listing }) {
                 : "linear-gradient(135deg, #d8c9a4 0%, #8b1a1a 160%)",
         }}
       >
-        {/* TODO(photo): prava fotografija za svaku jedinicu */}
         <div
           className={cn(
             "absolute inset-0 flex flex-col justify-between p-5",
@@ -207,9 +243,9 @@ function ListingCard({ listing }: { listing: Listing }) {
         >
           <div className="flex items-center justify-between">
             <span className="font-[var(--font-mono)] text-[0.65rem] uppercase tracking-[0.18em] opacity-75">
-              TODO · fotografija
+              {photoTodoLabel}
             </span>
-            <StatusTag status={listing.status} />
+            <StatusTag status={listing.status} statusLabels={statusLabels} />
           </div>
           <p className="font-[var(--font-display)] text-[1.1rem] leading-[1.15] max-w-[24ch]">
             {listing.imagePlaceholder}
@@ -220,7 +256,7 @@ function ListingCard({ listing }: { listing: Listing }) {
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center gap-3">
           <span className="font-[var(--font-mono)] text-[0.66rem] uppercase tracking-[0.16em] text-[color:var(--ink-muted)]">
-            {TYPE_LABEL[listing.type]}
+            {typeLabels[listing.type]}
           </span>
           <span className="h-1 w-1 rounded-full bg-[color:var(--ink-muted)]" />
           <span className="font-[var(--font-mono)] text-[0.66rem] uppercase tracking-[0.16em] text-[color:var(--ink-muted)]">
@@ -243,10 +279,10 @@ function ListingCard({ listing }: { listing: Listing }) {
             )}
           </p>
           <a
-            href={`/sr/kontakt?subject=${encodeURIComponent(listing.title)}`}
+            href={`/${locale}/kontakt?subject=${encodeURIComponent(listing.title)}`}
             className="font-[var(--font-mono)] text-[0.72rem] uppercase tracking-[0.14em] text-[color:var(--ink-primary)] underline-offset-4 hover:text-[color:var(--accent-primary)] hover:underline"
           >
-            Upit →
+            {unitCtaLabel}
           </a>
         </div>
       </div>
@@ -254,7 +290,13 @@ function ListingCard({ listing }: { listing: Listing }) {
   );
 }
 
-function StatusTag({ status }: { status: ListingStatus }) {
+function StatusTag({
+  status,
+  statusLabels,
+}: {
+  status: ListingStatus;
+  statusLabels: Record<ListingStatus, string>;
+}) {
   const tone =
     status === "for-rent"
       ? "bg-[color:var(--ink-primary)]/90 text-[color:var(--ink-on-inverse)]"
@@ -268,7 +310,7 @@ function StatusTag({ status }: { status: ListingStatus }) {
         tone,
       )}
     >
-      {STATUS_LABEL[status]}
+      {statusLabels[status]}
     </span>
   );
 }

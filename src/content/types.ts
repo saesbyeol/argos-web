@@ -38,6 +38,8 @@ export interface ImageRef {
   /** Intrinsic dimensions — required for next/image unless using `fill`. */
   width?: number;
   height?: number;
+  /** CSS object-position override when the image is rendered with object-cover. */
+  objectPosition?: string;
 }
 
 /* ========================================================================
@@ -59,6 +61,14 @@ export interface HeroContent {
   aside?: {
     ariaLabel: string;
     items: HeroAsideItem[];
+  };
+  /** Optional decorative backdrop image rendered behind the hero copy.
+   *  Treated as a presentation image — blurred, dimmed, and parallaxed.
+   *  Captions are unused in this context. */
+  backdrop?: {
+    src: string;
+    /** Empty string is acceptable since the image is decorative. */
+    alt: string;
   };
 }
 

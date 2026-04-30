@@ -6,11 +6,19 @@ import Link from "next/link";
  * chi-rho style "Ε" is a subtle Greek heritage cue without being heavy.
  * Keeps the logo accessible as real text for a11y + SEO.
  */
-export function Logo({ className, tone = "default" }: { className?: string; tone?: "default" | "inverse" }) {
+export function Logo({
+  className,
+  tone = "default",
+  href = "/sr",
+}: {
+  className?: string;
+  tone?: "default" | "inverse";
+  href?: string;
+}) {
   return (
     <Link
-      href="/sr"
-      aria-label="Argos Emporio Group — naslovna"
+      href={href}
+      aria-label="Argos Emporio Group"
       className={cn(
         "inline-flex items-baseline gap-[0.2em] font-[var(--font-display)] text-[1.15rem] font-medium leading-none tracking-[-0.01em]",
         "transition-colors duration-[var(--dur-med)] ease-[var(--ease-out)]",

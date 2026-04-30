@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { home } from "@/content/sr/home";
+import { notFound } from "next/navigation";
+import { isLocale } from "@/lib/utils";
+import { getContent } from "@/content";
 import { Hero } from "@/components/home/Hero";
 import { TrustBar } from "@/components/home/TrustBar";
 import { BrandMarquee } from "@/components/home/BrandMarquee";
@@ -9,10 +11,19 @@ import { OriginStory } from "@/components/home/OriginStory";
 import { InvestmentAppetite } from "@/components/home/InvestmentAppetite";
 import { ContactCta } from "@/components/home/ContactCta";
 
-export const metadata: Metadata = {
-  title: home.meta.title,
-  description: home.meta.description,
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const { home } = getContent(locale);
+  return {
+    title: home.meta.title,
+    description: home.meta.description,
+  };
+}
 
 // JSON-LD Organization + LocalBusiness — baseline structured data for the
 // homepage. Extended in session 3 once contact + address fields are finalized.
@@ -71,22 +82,40 @@ function OrganizationLd() {
   );
 }
 
-export default function HomePage() {
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const { home, shared } = getContent(locale);
+
   return (
     <>
       <OrganizationLd />
       <Hero hero={home.hero} />
-      <TrustBar data={home.trustBar} />
-      <BrandMarquee label={home.brandsLabel} brands={home.brands} />
+      <TrustBar data={home.trustBar} ariaLabel={shared.ui.trustBar.ariaLabel} />
+      <BrandMarquee
+        label={home.brandsLabel}
+        subline={home.brandsSubline}
+        brands={home.brands}
+      />
       <NumbersSection
         eyebrow={home.stats.eyebrow}
         headline={home.stats.headline}
+        footnote={home.stats.footnote}
+        provisionalPrefix={home.stats.provisionalPrefix}
         items={home.stats.items}
       />
       <DivisionsOverview
+        locale={locale}
         eyebrow={home.divisions.eyebrow}
         headline={home.divisions.headline}
         intro={home.divisions.intro}
+        standbyLabel={home.divisions.standbyLabel}
+        discoverLabel={home.divisions.discoverLabel}
+        photoTodoLabel={home.divisions.photoTodoLabel}
         items={home.divisions.items}
       />
       <OriginStory content={home.originStory} />

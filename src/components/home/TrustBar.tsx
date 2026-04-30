@@ -1,9 +1,9 @@
 import type { TrustBarContent } from "@/content/types";
 
-export function TrustBar({ data }: { data: TrustBarContent }) {
+export function TrustBar({ data, ariaLabel }: { data: TrustBarContent; ariaLabel: string }) {
   return (
     <section
-      aria-label="Institucionalne potvrde"
+      aria-label={ariaLabel}
       className="border-y border-[color:var(--border-subtle)] bg-[color:var(--bg-elevated)]"
     >
       <div className="container-editorial">

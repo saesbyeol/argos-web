@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { IndustrialZoneContent } from "@/content/types";
 
-const fmt = (n: number) => n.toLocaleString("sr-RS");
+const fmt = (n: number) => n.toLocaleString();
 
 /**
  * Lazarevac industrial zone — the headline investment opportunity.
@@ -47,7 +47,7 @@ export function IndustrialZone({ content }: { content: IndustrialZoneContent }) 
             ))}
             <div className="flex items-baseline justify-between gap-6 py-4">
               <dt className="font-[var(--font-mono)] text-[0.74rem] uppercase tracking-[0.18em] text-[color:var(--accent-secondary)]">
-                Ukupno / na potvrdu
+                {content.totalLabel}
               </dt>
               <dd
                 className="font-[var(--font-display)] leading-none text-[color:var(--accent-secondary)] tabular-nums"
@@ -75,9 +75,9 @@ export function IndustrialZone({ content }: { content: IndustrialZoneContent }) 
 
         <aside className="md:col-span-5 flex flex-col gap-5">
           <div className="relative aspect-[5/4] overflow-hidden rounded-sm border border-[color:var(--ink-on-inverse)]/15">
-            {/* TODO(photo): ovde ide satelitska slika / karta industrijske zone sa označenih ~24.000 m². */}
+            {/* TODO(photo): satellite image / map of the industrial zone with the ~24,000 m² area highlighted. */}
             <div
-              aria-label="Mapa industrijske zone — u pripremi"
+              aria-label={content.mapAriaLabel}
               className="absolute inset-0"
               style={{
                 background:
@@ -116,11 +116,11 @@ export function IndustrialZone({ content }: { content: IndustrialZoneContent }) 
                 fill="#c9a961"
                 letterSpacing="2"
               >
-                150 M · IBARSKA MAGISTRALA
+                {content.frontageAnnotation}
               </text>
             </svg>
             <p className="absolute left-4 top-4 font-[var(--font-mono)] text-[0.68rem] uppercase tracking-[0.2em] text-[color:var(--ink-on-inverse)]/65">
-              TODO · mapa
+              {content.mapTodoLabel}
             </p>
           </div>
 

@@ -1,16 +1,6 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { PropertyType, TenantPortfolioEntry } from "@/content/types";
 
-const TYPE_LABEL: Record<PropertyType, string> = {
-  retail: "Poslovni lokal",
-  office: "Kancelarija",
-  apartment: "Poslovni apartman",
-  industrial: "Industrijsko zemljište",
-  parking: "Garažno parking mesto",
-  equipment: "Oprema",
-  vehicle: "Vozilo",
-};
-
 /**
  * The prestige play. Full-width editorial list — each property is a row
  * of eyebrow meta / tenant (large serif) / address / size. Dignified,
@@ -21,11 +11,13 @@ export function PortfolioList({
   headline,
   intro,
   entries,
+  typeLabels,
 }: {
   eyebrow: string;
   headline: string;
   intro: string;
   entries: TenantPortfolioEntry[];
+  typeLabels: Record<PropertyType, string>;
 }) {
   return (
     <section id="portfolio" className="py-24 md:py-32 bg-[color:var(--bg-base)]">
@@ -72,7 +64,7 @@ export function PortfolioList({
 
               <div className="flex flex-col items-start md:items-end gap-1">
                 <p className="font-[var(--font-mono)] text-[0.7rem] uppercase tracking-[0.14em] text-[color:var(--ink-muted)]">
-                  {TYPE_LABEL[e.propertyType]}
+                  {typeLabels[e.propertyType]}
                 </p>
                 {typeof e.sizeM2 === "number" && (
                   <p className="font-[var(--font-display)] text-[1.1rem] leading-none">

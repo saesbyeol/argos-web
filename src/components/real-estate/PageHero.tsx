@@ -12,6 +12,7 @@ const fadeUp = {
 };
 
 export function PageHero({ hero }: { hero: HeroContent }) {
+  const hasAside = !!hero.aside && hero.aside.items.length > 0;
   return (
     <section className="relative overflow-hidden bg-[color:var(--bg-elevated)] pt-16 pb-20 md:pt-24 md:pb-28 border-b border-[color:var(--border-subtle)]">
       <div className="container-editorial relative grid gap-8 lg:grid-cols-12">
@@ -19,7 +20,7 @@ export function PageHero({ hero }: { hero: HeroContent }) {
           variants={stagger}
           initial="hidden"
           animate="show"
-          className="lg:col-span-9 flex flex-col gap-6"
+          className={hasAside ? "lg:col-span-9 flex flex-col gap-6" : "lg:col-span-12 flex flex-col gap-6"}
         >
           <motion.div variants={fadeUp}>
             <Eyebrow>{hero.eyebrow}</Eyebrow>
@@ -46,17 +47,19 @@ export function PageHero({ hero }: { hero: HeroContent }) {
           </motion.div>
         </motion.div>
 
-        <motion.aside
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          className="lg:col-span-3 lg:pl-6 lg:border-l lg:border-[color:var(--border-subtle)] flex flex-col gap-5 pt-1"
-          aria-label="Pregled"
-        >
-          <SummaryStat label="Dugoročni zakupci" value="6+" />
-          <SummaryStat label="Parcele u zoni" value="~24.000 m²" />
-          <SummaryStat label="Front na Ibarskoj mag." value="150 m" />
-        </motion.aside>
+        {hasAside && hero.aside && (
+          <motion.aside
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            className="lg:col-span-3 lg:pl-6 lg:border-l lg:border-[color:var(--border-subtle)] flex flex-col gap-5 pt-1"
+            aria-label={hero.aside.ariaLabel}
+          >
+            {hero.aside.items.map((item, i) => (
+              <SummaryStat key={i} label={item.label} value={item.value} />
+            ))}
+          </motion.aside>
+        )}
       </div>
     </section>
   );

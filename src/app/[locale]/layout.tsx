@@ -62,10 +62,18 @@ export default async function LocaleLayout({
       lang={locale}
       className={`${fraunces.variable} ${instrument.variable} ${plexMono.variable}`}
     >
-      <body className="min-h-dvh antialiased">
+      {/* `suppressHydrationWarning` is for browser extensions (Grammarly et al.)
+          that inject attributes on <body> before React hydrates. The
+          `relative` is required so motion's `useScroll` can compute scroll
+          offsets against a positioned scroll container. */}
+      <body className="relative min-h-dvh antialiased" suppressHydrationWarning>
         <Nav locale={locale} shared={shared} />
-        {/* Offset to clear the fixed Nav height */}
-        <div className="h-16 md:h-[72px]" aria-hidden="true" />
+        {/*
+          The fixed Nav is 64/72px tall. Pages opt into clearing that space
+          themselves by rendering a `<NavOffset />` at the top — the homepage
+          deliberately *doesn't*, so its full-bleed hero photo can extend up
+          underneath the translucent nav.
+        */}
         <main id="main">{children}</main>
         <Footer locale={locale} shared={shared} />
       </body>

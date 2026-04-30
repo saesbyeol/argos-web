@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { shared } from "@/content/sr/shared";
+import type { Locale } from "@/lib/utils";
+import type { SharedContent } from "@/content/types";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
-export function Footer() {
+export function Footer({ shared }: { locale: Locale; shared: SharedContent }) {
   const year = new Date().getFullYear();
   const copyright = shared.footer.copyright.replace("${year}", String(year));
 
@@ -78,7 +79,6 @@ export function Footer() {
       <div className="container-editorial relative flex flex-col gap-3 border-t border-[color:var(--ink-on-inverse)]/10 py-6 md:flex-row md:items-center md:justify-between">
         <p className="text-[0.78rem] text-[color:var(--ink-on-inverse)]/55">{copyright}</p>
         <p className="font-[var(--font-mono)] text-[0.7rem] uppercase tracking-[0.18em] text-[color:var(--ink-on-inverse)]/45">
-          {/* TODO(content): matični broj (MBR) i PIB — klijent da potvrdi. */}
           MBR: 00000000 · PIB: 000000000
         </p>
       </div>

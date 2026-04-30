@@ -8,7 +8,10 @@ import type { OriginStoryContent } from "@/content/types";
  */
 export function OriginStory({ content }: { content: OriginStoryContent }) {
   return (
-    <section id="o-nama" className="relative overflow-hidden py-24 md:py-36 bg-[color:var(--bg-elevated)] border-y border-[color:var(--border-subtle)]">
+    <section
+      id="o-nama"
+      className="relative overflow-hidden py-24 md:py-36 bg-[color:var(--bg-elevated)] border-y border-[color:var(--border-subtle)]"
+    >
       <div className="container-editorial grid gap-12 md:grid-cols-12 md:gap-16">
         <div className="md:col-span-7 flex flex-col gap-6">
           <Eyebrow>{content.eyebrow}</Eyebrow>
@@ -35,7 +38,7 @@ export function OriginStory({ content }: { content: OriginStoryContent }) {
 
           <div className="mt-6 rounded-sm border border-[color:var(--accent-primary)]/25 bg-[color:var(--accent-primary)]/[0.04] p-5">
             <p className="font-[var(--font-mono)] text-[0.7rem] uppercase tracking-[0.18em] text-[color:var(--accent-primary)]">
-              Članstvo
+              {content.membershipLabel}
             </p>
             <p className="mt-2 text-[0.95rem] leading-[1.6] text-[color:var(--ink-primary)]">
               {content.membership}

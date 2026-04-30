@@ -1,3 +1,4 @@
+import { NavOffset } from "@/components/layout/NavOffset";
 import { PageHero } from "@/components/real-estate/PageHero";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { StubPageContent } from "@/content/types";
@@ -9,6 +10,7 @@ import type { StubPageContent } from "@/content/types";
 export function StubPage({ stub }: { stub: StubPageContent }) {
   return (
     <>
+      <NavOffset />
       <PageHero hero={stub.hero} />
       <section className="py-24 md:py-32">
         <div className="container-editorial max-w-[720px]">

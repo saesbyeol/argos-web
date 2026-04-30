@@ -10,9 +10,11 @@ import { cn } from "@/lib/utils";
  */
 export function BrandMarquee({
   label,
+  subline,
   brands,
 }: {
   label: string;
+  subline: string;
   brands: Brand[];
 }) {
   return (
@@ -22,7 +24,7 @@ export function BrandMarquee({
           — {label}
         </p>
         <p className="text-right text-[0.82rem] text-[color:var(--ink-secondary)] max-w-[40ch]">
-          Preko 25 godina neprekidne saradnje sa vodećim brendovima pića, FMCG i kozmetike.
+          {subline}
         </p>
       </div>
 
