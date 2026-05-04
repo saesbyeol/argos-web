@@ -98,6 +98,16 @@ export default async function HomePage({
       <NavOffset />
       <Hero hero={home.hero} />
       <TrustBar data={home.trustBar} ariaLabel={shared.ui.trustBar.ariaLabel} />
+      <DivisionsOverview
+        locale={locale}
+        eyebrow={home.divisions.eyebrow}
+        headline={home.divisions.headline}
+        intro={home.divisions.intro}
+        standbyLabel={home.divisions.standbyLabel}
+        discoverLabel={home.divisions.discoverLabel}
+        photoTodoLabel={home.divisions.photoTodoLabel}
+        items={home.divisions.items}
+      />
       <BrandMarquee
         label={home.brandsLabel}
         subline={home.brandsSubline}
@@ -109,16 +119,6 @@ export default async function HomePage({
         footnote={home.stats.footnote}
         provisionalPrefix={home.stats.provisionalPrefix}
         items={home.stats.items}
-      />
-      <DivisionsOverview
-        locale={locale}
-        eyebrow={home.divisions.eyebrow}
-        headline={home.divisions.headline}
-        intro={home.divisions.intro}
-        standbyLabel={home.divisions.standbyLabel}
-        discoverLabel={home.divisions.discoverLabel}
-        photoTodoLabel={home.divisions.photoTodoLabel}
-        items={home.divisions.items}
       />
       <OriginStory content={home.originStory} />
       <InvestmentAppetite content={home.investment} />

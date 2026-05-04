@@ -63,7 +63,7 @@ export const home: HomeContent = {
       ],
     },
     backdrop: {
-      src: "/headquarters-lazarevac.jpg",
+      src: "/headquarters-lazarevac.png",
       alt: "Sedište Argos Emporio Grupe u Lazarevcu pri zalasku sunca — fasada sa natpisom ARGOS EMPORIO Group",
       caption: "Sedište · Lazarevac",
     },

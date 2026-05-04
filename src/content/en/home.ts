@@ -55,7 +55,7 @@ export const home: HomeContent = {
       ],
     },
     backdrop: {
-      src: "/headquarters-lazarevac.jpg",
+      src: "/headquarters-lazarevac.png",
       alt: "Argos Emporio Group headquarters in Lazarevac at sunset — facade with the ARGOS EMPORIO Group sign",
       caption: "Headquarters · Lazarevac",
     },

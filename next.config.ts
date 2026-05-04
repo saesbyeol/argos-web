@@ -17,11 +17,12 @@ const nextConfig: NextConfig = {
         pathname: "/img_argos_one_page/**",
       },
     ],
-    formats: ["image/avif", "image/webp"],
+    // WebP only — AVIF was visibly softening the hero sky gradient and
+    // façade detail at small panel sizes. WebP at q=90 holds up much
+    // better on photographs without giving up much on file size.
+    formats: ["image/webp"],
     // Next 16 defaults qualities to [75]. Photographic hero plates need
-    // more detail retention — AVIF at q=75 visibly smooths edges. We add
-    // 90 so the hero photograph and the divisions previews can opt up
-    // explicitly via `quality={90}`.
+    // more detail retention; we allow opt-in q=90 for them.
     qualities: [75, 90],
   },
 };

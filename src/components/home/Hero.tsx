@@ -142,15 +142,14 @@ export function Hero({ hero }: { hero: HeroContent }) {
                   alt={hero.backdrop.alt || "Sedište Argos Emporio Grupe"}
                   fill
                   priority
-                  // Bumped from the 100vw / 560px estimate to higher
-                  // breakpoints — the panel never exceeds ~720px wide on
-                  // any viewport, but giving the picker bigger sizes
-                  // makes Next request the full-resolution variant from
-                  // the optimiser, which preserves more detail.
+                  // `unoptimized` ships the original PNG byte-for-byte —
+                  // no AVIF re-encode, no resizing, no quality coercion.
+                  // The hero is the LCP and the one place we accept a
+                  // larger payload to guarantee no compression artefacts
+                  // on the sky gradient or façade text. ~2.4 MB raw,
+                  // gzip/brotli-compressed by Vercel on the wire.
+                  unoptimized
                   sizes="(max-width: 1024px) 100vw, 720px"
-                  // q=90 keeps fine detail (sky gradient + façade
-                  // brickwork) that AVIF flattens at the default q=75.
-                  quality={90}
                   className="object-cover"
                   // The building sits right-of-centre in the source frame;
                   // shift focus rightward so it stays centred when the
